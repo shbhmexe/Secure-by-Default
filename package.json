@@ -1,0 +1,29 @@
+{
+  "name": "armorgate-ci",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "armorclaw:scan": "node scripts/run-armorclaw.mjs --output artifacts/armorclaw-report.json",
+    "armorgate:evaluate": "node --experimental-strip-types scripts/run-local-scan.ts",
+    "security:scan": "npm run armorclaw:scan && npm run armorgate:evaluate -- --input artifacts/armorclaw-report.json --output artifacts/armorgate-result.json --comment artifacts/pr-comment.md"
+  },
+  "dependencies": {
+    "@armoriq/sdk": "^0.2.6",
+    "next": "16.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  }
+}
